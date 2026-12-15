@@ -5,6 +5,8 @@
 // Jenkins credentials needed (SSH Username with private key):
 //   git-ssh        - read access to the project repos (a GitHub deploy key or machine user)
 //   docs-lxc-ssh   - the private key whose public half is in /home/docs/.ssh/authorized_keys on the LXC
+@Library('bb-jenkins-shared-lib') _
+
 pipeline {
   agent any   // needs Node 20+, git, rsync, ssh on the agent
 
@@ -17,6 +19,8 @@ pipeline {
   }
 
   environment {
+    PATH = "${env.HOME}/.nodenv/bin:${env.HOME}/.nodenv/shims:${env.HOME}/.local/bin:${env.PATH}"
+
     DOCS_HOST       = 'docs@192.168.71.33'      // change to your LXC's user@address
     DOCS_DEST       = '/var/www/docs-hub/'
     GIT_SSH_COMMAND = 'ssh -o StrictHostKeyChecking=accept-new'
