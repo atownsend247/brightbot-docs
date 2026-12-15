@@ -14,9 +14,16 @@
         "branch": "main"
     },
     {
-        "id": "jenkins-jobs",
-        "name": "Jenkins Jobs",
+        "docsPath": "docs",
         "repo": "https://github.com/atownsend247/jenkins-jobs",
+        "name": "Jenkins Jobs",
+        "id": "jenkins-jobs",
+        "branch": "main"
+    },
+    {
+        "id": "bb-jenkins-shared-lib",
+        "name": "Bb Jenkins Shared Lib",
+        "repo": "https://github.com/atownsend247/bb-jenkins-shared-lib",
         "branch": "main",
         "docsPath": "docs"
     }
