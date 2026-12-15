@@ -81,7 +81,18 @@ systemctl list-timers docs-hub-build.timer # next run
 
 ## Add a project
 
-Add an entry to `projects.json` and push. If the repo has no `docs/` folder yet, the hub shows a placeholder page for it.
+Projects can register themselves: add this stage to the project's Jenkinsfile (needs the `bb-jenkins-shared-lib` step `registerDocs` and the `github-commit` Jenkins credential, a token with write access to this repo):
+
+```groovy
+stage('Register docs') {
+  when { branch 'main' }
+  steps { registerDocs() }   // optional: name:, docsPath:, id:, branch:
+}
+```
+
+It adds or updates the entry in `projects.json`, pushes to `main` and triggers the hub job. Re-running changes nothing.
+
+Or add an entry to `projects.json` by hand and push. If the repo has no `docs/` folder yet, the hub shows a placeholder page for it.
 
 ## Writing docs in a project repo
 
