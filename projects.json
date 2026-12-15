@@ -1,9 +1,16 @@
 [
-  {
-    "id": "childminder-system",
-    "name": "Childminder App",
-    "repo": "https://github.com/atownsend247/childminder-system",
-    "branch": "main",
-    "docsPath": "docs"
-  }
+    {
+        "id": "childminder-system",
+        "name": "Childminder App",
+        "repo": "https://github.com/atownsend247/childminder-system",
+        "branch": "main",
+        "docsPath": "docs"
+    },
+    {
+        "id": "inventory-system",
+        "name": "Inventory System",
+        "repo": "https://github.com/atownsend247/inventory-system",
+        "branch": "main",
+        "docsPath": "docs"
+    }
 ]
