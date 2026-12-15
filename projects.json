@@ -1,0 +1,23 @@
+[
+  {
+    "id": "childminder-app",
+    "name": "Childminder App",
+    "repo": "git@github.com:YOUR-USER/childminder-app.git",
+    "branch": "main",
+    "docsPath": "docs"
+  },
+  {
+    "id": "bank-aggregator",
+    "name": "Bank Aggregator",
+    "repo": "git@github.com:YOUR-USER/bank-aggregator.git",
+    "branch": "main",
+    "docsPath": "docs"
+  },
+  {
+    "id": "listing-helper",
+    "name": "Marketplace Listing Helper",
+    "repo": "git@github.com:YOUR-USER/marketplace-listing-helper.git",
+    "branch": "main",
+    "docsPath": "docs"
+  }
+]
