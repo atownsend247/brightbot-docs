@@ -23,6 +23,12 @@ pipeline {
   }
 
   stages {
+    stage('Prereq') {
+        steps {
+            // npm 11.10+ is needed for min-release-age (.npmrc); Node 22 ships npm 10.
+            setupNode(docker: true)
+        }
+    }
     stage('Install') {
       steps { sh 'npm ci --no-audit --no-fund' }
     }
