@@ -2,21 +2,21 @@
   {
     "id": "childminder-app",
     "name": "Childminder App",
-    "repo": "git@github.com:YOUR-USER/childminder-app.git",
+    "repo": "https://github.com:atownsend247/childminder-app.git",
     "branch": "main",
     "docsPath": "docs"
   },
   {
     "id": "bank-aggregator",
     "name": "Bank Aggregator",
-    "repo": "git@github.com:YOUR-USER/bank-aggregator.git",
+    "repo": "https://github.com:atownsend247/bank-aggregator.git",
     "branch": "main",
     "docsPath": "docs"
   },
   {
     "id": "listing-helper",
     "name": "Marketplace Listing Helper",
-    "repo": "git@github.com:YOUR-USER/marketplace-listing-helper.git",
+    "repo": "https://github.com:atownsend247/marketplace-listing-helper.git",
     "branch": "main",
     "docsPath": "docs"
   }
