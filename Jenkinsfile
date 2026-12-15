@@ -62,13 +62,11 @@ pipeline {
         }
         stage('Deploy') {
             steps {
-                sshagent(['docs-lxc-ssh']) {
                 sh '''
                     rsync -az --delete-after \
                     -e "ssh -o StrictHostKeyChecking=accept-new" \
                     build/ "$DOCS_HOST:$DOCS_DEST"
                 '''
-                }
             }
         }
     }
