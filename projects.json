@@ -1,15 +1,22 @@
 [
     {
-        "id": "childminder-system",
-        "name": "Childminder App",
+        "docsPath": "docs",
         "repo": "https://github.com/atownsend247/childminder-system",
-        "branch": "main",
-        "docsPath": "docs"
+        "name": "Childminder App",
+        "id": "childminder-system",
+        "branch": "main"
     },
     {
-        "id": "inventory-system",
-        "name": "Inventory System",
+        "docsPath": "docs",
         "repo": "https://github.com/atownsend247/inventory-system",
+        "name": "Inventory System",
+        "id": "inventory-system",
+        "branch": "main"
+    },
+    {
+        "id": "jenkins-jobs",
+        "name": "Jenkins Jobs",
+        "repo": "https://github.com/atownsend247/jenkins-jobs",
         "branch": "main",
         "docsPath": "docs"
     }
