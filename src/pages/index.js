@@ -4,6 +4,11 @@ import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import projects from '../../projects.json';
 
+// The repo as a browsable https URL (handles git@host:org/repo.git and trailing .git).
+const repoUrl = repo => repo
+  .replace(/^git@([^:]+):/, 'https://$1/')
+  .replace(/\.git$/, '');
+
 export default function Home() {
   const { siteConfig } = useDocusaurusContext();
   const withBlog = new Set(siteConfig.customFields.blogProjectIds);
@@ -25,10 +30,13 @@ export default function Home() {
                     Docs
                   </Link>
                   {withBlog.has(p.id) && (
-                    <Link className="button button--secondary button--sm" to={`/${p.id}/blog`}>
+                    <Link className="button button--secondary button--sm margin-right--sm" to={`/${p.id}/blog`}>
                       Blog
                     </Link>
                   )}
+                  <Link className="button button--outline button--secondary button--sm" href={repoUrl(p.repo)}>
+                    GitHub
+                  </Link>
                 </div>
               </div>
             </div>
