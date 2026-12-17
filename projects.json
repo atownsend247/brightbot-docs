@@ -33,5 +33,12 @@
         "repo": "https://github.com/atownsend247/ssm-credentials-provider",
         "branch": "main",
         "docsPath": "docs"
+    },
+    {
+        "id": "brightbot-docs",
+        "name": "Docs Hub",
+        "repo": "https://github.com/atownsend247/brightbot-docs",
+        "branch": "main",
+        "docsPath": "docs"
     }
 ]

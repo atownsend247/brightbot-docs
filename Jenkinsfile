@@ -4,6 +4,7 @@
 //
 // Jenkins credentials needed:
 //   github-checkout - (Username with password) GitHub PAT with read access to the project repos
+//   ghost-url, ghost-admin-key - (Secret text) used by syncBlog() to publish blog/ to Ghost
 @Library('bb-jenkins-shared-lib') _
 
 pipeline {
@@ -68,6 +69,12 @@ pipeline {
                     build/ "$DOCS_HOST:$DOCS_DEST"
                 '''
             }
+        }
+        // Publishes blog/*.md to Ghost (settings in blog/blog.toml). Idempotent, so it's fine on every
+        // build, including the 30-minute cron. Soft-fails (UNSTABLE) so a Ghost problem can't block the
+        // docs site. Needs uvx on the agent and the global ghost-url / ghost-admin-key credentials.
+        stage('Sync blog') {
+            steps { syncBlog() }
         }
     }
 }

@@ -6,6 +6,24 @@ const projects = require('./projects.json');
 // Projects with at least one blog post (collect.mjs copies <repo>/blog to projects-blog/<id>).
 const hasPosts = dir => fs.existsSync(dir) &&
   fs.readdirSync(dir, { recursive: true }).some(f => /\.mdx?$/.test(String(f)));
+
+// blog-sync style posts ("01-slug.md", "# Title", no front matter) have no dates, so Docusaurus
+// would stamp them all with the build time and list them in a random order. When none of a blog's
+// posts carries a date, list them newest part first by file name instead.
+const hasDate = post =>
+  post.metadata.frontMatter.date || /(^|\/)\d{4}-\d{2}-\d{2}/.test(post.metadata.source);
+// A README.md or index.md at the top of a blog folder is the series index: pin it first.
+const isSeriesIndex = post =>
+  /projects-blog\/[^/]+\/(readme|index)\.mdx?$/i.test(post.metadata.source);
+const orderPosts = async ({ blogPosts }) => {
+  const index = blogPosts.filter(isSeriesIndex);
+  const posts = blogPosts.filter(post => !isSeriesIndex(post));
+  const ordered = posts.some(hasDate)
+    ? posts
+    : [...posts].sort((a, b) => b.metadata.source.localeCompare(a.metadata.source));
+  return [...index, ...ordered];
+};
+
 const blogProjects = projects.filter(p => hasPosts(path.join(__dirname, 'projects-blog', p.id)));
 
 /** @type {import('@docusaurus/types').Config} */
@@ -69,6 +87,7 @@ module.exports = {
         blogSidebarCount: 'ALL',
         onUntruncatedBlogPosts: 'ignore',
         showReadingTime: true,
+        processBlogPosts: orderPosts,
       },
     ]),
   ],
