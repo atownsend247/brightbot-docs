@@ -4,3 +4,4 @@ build/
 .cache/
 projects/
 .lock-hash
+projects-blog/

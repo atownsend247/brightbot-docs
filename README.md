@@ -11,7 +11,7 @@ project repos (docs/) ──► collect.mjs ──► Docusaurus build ──►
 | Path | What it does |
 |---|---|
 | `projects.json` | The list of projects: `id` (URL slug), `name`, `repo`, `branch`, `docsPath` |
-| `scripts/collect.mjs` | Clones or pulls each repo and copies its docs into `projects/<id>/` |
+| `scripts/collect.mjs` | Clones or pulls each repo and copies its docs into `projects/<id>/` and its blog into `projects-blog/<id>/` |
 | `docusaurus.config.js` | One docs section per project, local search, Mermaid |
 | `hub/` | The hub's own About page |
 | `Jenkinsfile` | Option A: Jenkins builds and rsyncs the site to the LXC |
@@ -103,3 +103,7 @@ Or add an entry to `projects.json` by hand and push. If the repo has no `docs/` 
 - `README.md` or `index.md` becomes the project's landing page.
 - Mermaid diagrams work in ```` ```mermaid ```` blocks.
 - Links that point outside `docs/` (e.g. to source files) show up as build warnings, not failures.
+
+## Blog posts in a project repo
+
+Put posts in `blog/` next to `docs/` (override with `blogPath` in `projects.json`). Name files `YYYY-MM-DD-title.md`, or use a `YYYY-MM-DD-title/index.md` folder for posts with images. Projects with at least one post get a Docs / Blog dropdown in the navbar and a blog at `/<id>/blog`; projects without posts keep a plain link.

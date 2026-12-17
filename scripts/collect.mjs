@@ -2,6 +2,7 @@
 // Usage: node scripts/collect.mjs            (clones/pulls each repo)
 //        LOCAL_ROOT=~/code node scripts/collect.mjs   (copies from local checkouts instead,
 //                                                      expects ~/code/<id>/<docsPath>)
+// Blog posts come from <blogPath> (default "blog") and land in ./projects-blog/<id>/
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,10 +11,13 @@ const root = path.resolve(import.meta.dirname, '..');
 const projects = JSON.parse(fs.readFileSync(path.join(root, 'projects.json'), 'utf8'));
 const cacheDir = path.join(root, '.cache', 'repos');
 const outDir = path.join(root, 'projects');
+const blogOutDir = path.join(root, 'projects-blog');
 const localRoot = process.env.LOCAL_ROOT;
 
 fs.rmSync(outDir, { recursive: true, force: true });
+fs.rmSync(blogOutDir, { recursive: true, force: true });
 fs.mkdirSync(outDir, { recursive: true });
+fs.mkdirSync(blogOutDir, { recursive: true });
 fs.mkdirSync(cacheDir, { recursive: true });
 
 const git = (args, cwd) => execFileSync('git', args, { cwd, stdio: 'inherit' });
@@ -22,9 +26,10 @@ let failures = 0;
 for (const p of projects) {
   const dest = path.join(outDir, p.id);
   try {
-    let src;
+    let src, blogSrc;
     if (localRoot) {
       src = path.join(localRoot, p.id, p.docsPath ?? 'docs');
+      blogSrc = path.join(localRoot, p.id, p.blogPath ?? 'blog');
     } else {
       const repoDir = path.join(cacheDir, p.id);
       if (fs.existsSync(path.join(repoDir, '.git'))) {
@@ -34,6 +39,12 @@ for (const p of projects) {
         git(['clone', '--depth=1', '--branch', p.branch, p.repo, repoDir]);
       }
       src = path.join(repoDir, p.docsPath ?? 'docs');
+      blogSrc = path.join(repoDir, p.blogPath ?? 'blog');
+    }
+
+    // Blog is optional; the site only shows a Blog entry for projects that have posts.
+    if (fs.existsSync(blogSrc)) {
+      fs.cpSync(blogSrc, path.join(blogOutDir, p.id), { recursive: true });
     }
 
     if (fs.existsSync(src)) {
