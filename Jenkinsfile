@@ -10,8 +10,6 @@
 pipeline {
     agent any   // needs Node 20+, git, rsync, ssh on the agent
 
-    triggers { cron('H/30 * * * *') }   // also triggered by project jobs, see README
-
     options {
         disableConcurrentBuilds()
         buildDiscarder(logRotator(numToKeepStr: '20'))
