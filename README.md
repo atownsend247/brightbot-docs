@@ -48,10 +48,9 @@ nginx only answers private address ranges (and Tailscale's `100.64.0.0/10`). Tig
 Use this if a Jenkins agent can reach the container over SSH.
 
 1. Create a pipeline job called `docs-hub` from this repo's `Jenkinsfile`.
-2. Add two "SSH Username with private key" credentials:
-   - `git-ssh`: read access to the project repos.
-   - `docs-lxc-ssh`: its public key goes in `/home/docs/.ssh/authorized_keys` on the container.
-3. Set `DOCS_HOST` in the `Jenkinsfile` to the container's address.
+2. Add a "Username with password" credential `github-checkout`: a GitHub token with read access to the project repos.
+3. The agent's own SSH key is used for the rsync (the pipeline no longer uses `sshagent`). Put its public key in `/home/docs/.ssh/authorized_keys` on the container.
+4. Set `DOCS_HOST` in the `Jenkinsfile` to the container's address.
 
 To rebuild as soon as a project's docs change, add this to the end of each project's pipeline:
 
@@ -106,4 +105,4 @@ Or add an entry to `projects.json` by hand and push. If the repo has no `docs/` 
 
 ## Blog posts in a project repo
 
-Put posts in `blog/` next to `docs/` (override with `blogPath` in `projects.json`). Name files `YYYY-MM-DD-title.md`, or use a `YYYY-MM-DD-title/index.md` folder for posts with images. Projects with at least one post get a Docs / Blog dropdown in the navbar and a blog at `/<id>/blog`; projects without posts keep a plain link.
+Put posts in `blog/` next to `docs/` (override with `blogPath` in `projects.json`). Both styles work: `blog-sync` series posts (`01-title.md`, a `# Title` first line, no dates, listed newest part first) and dated posts (`YYYY-MM-DD-title.md`). A `README.md` or `index.md` in `blog/` is the series index and is always first in the blog sidebar. Projects with at least one post get a Docs / Blog dropdown in the navbar and a blog at `/<id>/blog`; projects without posts keep a plain link.
