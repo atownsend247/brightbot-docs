@@ -24,6 +24,26 @@ const orderPosts = async ({ blogPosts }) => {
   return [...index, ...ordered];
 };
 
+// When this build ran (the config is evaluated once per build), shown in the footer.
+const builtAt = new Date().toLocaleString('en-GB', {
+  timeZone: 'Europe/London', dateStyle: 'long', timeStyle: 'short',
+});
+
+// Hub commit being built: Jenkins sets GIT_COMMIT; on the LXC (or locally) ask git.
+const commit = (() => {
+  try {
+    return process.env.GIT_COMMIT ||
+      require('node:child_process').execFileSync('git', ['rev-parse', 'HEAD'], {
+        cwd: __dirname, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+  } catch {
+    return '';
+  }
+})();
+const commitLink = commit
+  ? ` · <a href="https://github.com/atownsend247/brightbot-docs/commit/${commit}">${commit.slice(0, 7)}</a>`
+  : '';
+
 const blogProjects = projects.filter(p => hasPosts(path.join(__dirname, 'projects-blog', p.id)));
 
 /** @type {import('@docusaurus/types').Config} */
@@ -117,6 +137,10 @@ module.exports = {
         { type: 'docSidebar', sidebarId: 'main', label: 'About', position: 'right' },
         { type: 'search', position: 'right' },
       ],
+    },
+    footer: {
+      style: 'dark',
+      copyright: `Last built ${builtAt} (UK time)${commitLink}`,
     },
     colorMode: { respectPrefersColorScheme: true },
   },
