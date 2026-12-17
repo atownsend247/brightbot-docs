@@ -21,9 +21,16 @@
         "branch": "main"
     },
     {
-        "id": "bb-jenkins-shared-lib",
-        "name": "Bb Jenkins Shared Lib",
+        "docsPath": "docs",
         "repo": "https://github.com/atownsend247/bb-jenkins-shared-lib",
+        "name": "Bb Jenkins Shared Lib",
+        "id": "bb-jenkins-shared-lib",
+        "branch": "main"
+    },
+    {
+        "id": "ssm-credentials-provider",
+        "name": "Ssm Credentials Provider",
+        "repo": "https://github.com/atownsend247/ssm-credentials-provider",
         "branch": "main",
         "docsPath": "docs"
     }
