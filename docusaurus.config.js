@@ -91,6 +91,7 @@ module.exports = {
       },
     ]),
   ],
+  customFields: { blogProjectIds: blogProjects.map(p => p.id) },   // read by src/pages/index.js
   themeConfig: {
     navbar: {
       title: 'Docs Hub',
